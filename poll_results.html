@@ -1,0 +1,23 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <h2>Poll Results</h2>
+  <div class="card">
+    <h3>{{ poll.question }}</h3>
+    <p class="text-muted">Total votes: <strong>{{ total_votes }}</strong></p>
+    <div class="poll-results">
+      {% for r in results %}
+        <div class="poll-option">
+          <div class="option-header">
+            <span>{{ r.option.text }}</span>
+            <span class="vote-count">{{ r.count }} vote{{ 's' if r.count != 1 else '' }}</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress" style="width: {{ (r.count * 100 / total_votes) if total_votes > 0 else 0 }}%">
+              {% if total_votes > 0 %}<span class="percentage">{{ '%.1f' % (r.count * 100 / total_votes) }}%</span>{% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

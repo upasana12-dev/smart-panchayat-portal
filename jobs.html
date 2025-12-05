@@ -1,0 +1,29 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <section class="mygov-card">
+    <header class="mygov-card-header" style="display:flex;justify-content:space-between;align-items:center;">
+      <h2>Jobs Management</h2>
+      <a href="{{ url_for('admin.new_job') }}" class="btn-primary">Post New Job</a>
+    </header>
+
+    <div class="mygov-card-body">
+      {% if jobs %}
+        <ul class="list-clean">
+          {% for j in jobs %}
+            <li class="list-item">
+              <div class="item-header">
+                <strong><a href="{{ url_for('main.job_detail', job_id=j.id) }}">{{ j.title }}</a></strong>
+                <span class="item-meta">Posted: {{ j.posted_at.strftime('%Y-%m-%d') }}</span>
+              </div>
+              <p style="margin-top: 12px;">
+                <a href="{{ url_for('admin.job_applications', job_id=j.id) }}" class="btn-link">View Applications</a>
+              </p>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">No jobs posted yet</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

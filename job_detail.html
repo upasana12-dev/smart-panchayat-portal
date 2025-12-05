@@ -1,0 +1,66 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+<div class="mygov-grid">
+  <div class="mygov-main">
+    <article class="mygov-card">
+      <header class="mygov-card-header">
+        <h1 class="gov-title">{{ job.title }}</h1>
+        <div class="gov-meta">
+          <span class="gov-badge">{{ job.type if job.type else 'Government Job' }}</span>
+          <span class="text-muted">Posted: {{ job.posted_at.strftime('%Y-%m-%d %H:%M') }}</span>
+        </div>
+      </header>
+
+      <section class="mygov-card-body">
+        <h3>Job Description</h3>
+        <p>{{ job.description }}</p>
+      </section>
+
+      <footer class="mygov-card-footer">
+        <small class="text-muted">Reference ID: {{ job.id }}</small>
+      </footer>
+    </article>
+
+    <div class="card">
+      <h3 class="gov-section">How to Apply</h3>
+      <p>Please read the job description carefully. Upload your resume below in PDF/DOC format.</p>
+      {% if current_user.is_authenticated %}
+        <form method="post" enctype="multipart/form-data" class="form-modern">
+          <div class="form-group">
+            <label for="resume">Upload Resume (PDF/DOC)</label>
+            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+            <small class="text-muted">Max 50MB. Your resume will be attached to your application.</small>
+          </div>
+          <button type="submit" class="btn-primary">Submit Application</button>
+        </form>
+      {% else %}
+        <div class="card">
+          <p>Please <a href="{{ url_for('auth.login') }}" class="btn-link">login</a> to apply for this job</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <aside class="mygov-side">
+    <div class="mygov-card small">
+      <h4 class="gov-side-title">Quick Info</h4>
+      <ul class="list-clean">
+        <li class="list-item"><strong>Location:</strong> {{ job.location or 'N/A' }}</li>
+        <li class="list-item"><strong>Vacancies:</strong> {{ job.vacancies or '1' }}</li>
+        <li class="list-item"><strong>Last Date:</strong> {{ job.last_date.strftime('%Y-%m-%d') if job.last_date else 'Open' }}</li>
+      </ul>
+    </div>
+
+    <div class="mygov-card small">
+      <h4 class="gov-side-title">Related Jobs</h4>
+      <ul class="list-clean">
+        {% for j in related_jobs[:5] %}
+          <li class="list-item"><a href="{{ url_for('main.job_detail', job_id=j.id) }}">{{ j.title }}</a></li>
+        {% else %}
+          <li class="list-item text-muted">No related jobs found</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}

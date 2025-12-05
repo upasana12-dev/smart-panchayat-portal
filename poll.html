@@ -1,0 +1,31 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <section class="mygov-card">
+    <header class="mygov-card-header">
+      <h2>Public Poll</h2>
+      <p class="text-muted">Share your opinion. One vote per citizen.</p>
+    </header>
+
+    <div class="mygov-card-body">
+      <h3>{{ poll.question }}</h3>
+
+      <form method="post" style="margin-top: 16px;">
+        <div style="display: grid; gap: 12px;">
+          {% for opt in poll.options %}
+            <label class="list-item" style="display:flex;align-items:center;gap:12px;">
+              <input type="radio" id="opt{{ opt.id }}" name="option" value="{{ opt.id }}" required>
+              <span style="flex:1;font-weight:500;">{{ opt.text }}</span>
+              <span class="text-muted">{{ opt.votes|length }} vote{{ 's' if opt.votes|length != 1 else '' }}</span>
+            </label>
+          {% endfor %}
+        </div>
+
+        <div style="margin-top:18px;">
+          <button type="submit" class="btn-primary">Vote</button>
+        </div>
+      </form>
+
+      <div style="margin-top:18px;" class="text-muted">You can vote once. Results update in real-time.</div>
+    </div>
+  </section>
+{% endblock %}

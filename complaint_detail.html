@@ -1,0 +1,48 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <section class="mygov-card">
+    <header class="mygov-card-header" style="display:flex;justify-content:space-between;align-items:center;">
+      <h2>Complaint #{{ complaint.id }}</h2>
+      <a href="{{ url_for('admin.manage_complaints') }}" class="btn-link">Back to list</a>
+    </header>
+
+    <div class="mygov-card-body">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+          <p><strong>Title:</strong> {{ complaint.title }}</p>
+          <p><strong>Category:</strong> {{ complaint.category or 'N/A' }}</p>
+          <p><strong>Privacy Level:</strong> <span class="badge {% if complaint.privacy=='private' %}badge-pending{% else %}badge-resolved{% endif %}">{{ complaint.privacy }}</span></p>
+          <p><strong>Created:</strong> {{ complaint.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+        </div>
+        <div>
+          <p><strong>Current Status:</strong> <span class="badge {% if complaint.status=='Pending' %}badge-pending{% elif complaint.status=='In Progress' %}badge-in-progress{% else %}badge-resolved{% endif %}">{{ complaint.status }}</span></p>
+          {% if complaint.media_filename %}
+            <p><strong>Media Attached:</strong> <a href="{{ url_for('main.uploads', filename=complaint.media_filename) }}" class="btn-link">Download</a></p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <strong>Description:</strong>
+        <p style="background: #f8f9fa; padding: 12px; border-radius: 6px; margin-top: 8px;">{{ complaint.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mygov-card" style="margin-top: 16px;">
+    <header class="mygov-card-header"><h3>Update Status</h3></header>
+    <div class="mygov-card-body">
+      <form method="post" class="form-modern" style="max-width: 400px;">
+        <div class="form-group">
+          <label for="status">New Status</label>
+          <select id="status" name="status" required>
+            <option value="Pending" {% if complaint.status=='Pending' %}selected{% endif %}>Pending</option>
+            <option value="In Progress" {% if complaint.status=='In Progress' %}selected{% endif %}>In Progress</option>
+            <option value="Resolved" {% if complaint.status=='Resolved' %}selected{% endif %}>Resolved</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Update Status</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}

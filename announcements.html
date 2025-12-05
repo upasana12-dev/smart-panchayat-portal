@@ -1,0 +1,25 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <section class="mygov-card">
+    <header class="mygov-card-header" style="display:flex;justify-content:space-between;align-items:center;">
+      <h2>Announcements</h2>
+      <a href="{{ url_for('admin.new_announcement') }}" class="btn-primary">New Announcement</a>
+    </header>
+
+    <div class="mygov-card-body">
+      <ul class="list-clean">
+        {% for a in announcements %}
+          <li class="list-item">
+            <div class="item-header">
+              <strong>{{ a.title }}</strong>
+              <div class="item-meta">{{ a.posted_at.strftime('%Y-%m-%d %H:%M') }}</div>
+            </div>
+            <p>{{ a.content[:180] }}{% if a.content|length > 180 %}...{% endif %}</p>
+          </li>
+        {% else %}
+          <li class="list-item">No announcements yet</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endblock %}

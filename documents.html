@@ -1,0 +1,67 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <section class="mygov-card">
+    <header class="mygov-card-header">
+      <h2>My Documents Vault</h2>
+      <p class="text-muted">Securely store your important documents. Mark them private if you want admin-only access.</p>
+    </header>
+
+    <div class="mygov-card-body">
+      <div class="dashboard-grid" style="margin-bottom: 20px;">
+        <div class="stat-card">
+          <div class="stat-header">Upload New Document</div>
+          <div style="margin-top: 12px;">
+            <form method="post" enctype="multipart/form-data" id="upload-form">
+              <div class="form-group">
+                <label for="doc_type">Document Type</label>
+                <select id="doc_type" name="doc_type" required>
+                  <option value="">Select Type</option>
+                  <option value="Aadhar">Aadhar Card</option>
+                  <option value="PAN">PAN Card</option>
+                  <option value="Ration Card">Ration Card</option>
+                  <option value="Passport">Passport</option>
+                  <option value="Birth Certificate">Birth Certificate</option>
+                  <option value="Certificate">Certificate/Degree</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="private">
+                  <input type="checkbox" id="private" name="private" checked>
+                  Keep Private
+                </label>
+              </div>
+              <div class="form-group">
+                <label for="document">File</label>
+                <input type="file" id="document" name="document" required>
+              </div>
+              <button type="submit" class="btn-primary" style="width: 100%;">Upload</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Your Documents</h3>
+        {% if docs %}
+          <ul class="list-clean">
+            {% for d in docs %}
+              <li class="list-item">
+                <div class="item-header">
+                  <strong>{{ d.doc_type }}</strong>
+                  <span class="badge {% if d.private %}badge-pending{% else %}badge-resolved{% endif %}">{{ 'Private' if d.private else 'Public' }}</span>
+                </div>
+                <div class="item-meta">Uploaded: {{ d.uploaded_at.strftime('%Y-%m-%d %H:%M') }}</div>
+                <p style="margin-top: 8px;">
+                  <a href="{{ url_for('main.uploads', filename=d.filename) }}" class="btn-link">Download</a>
+                </p>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted">No documents uploaded yet. Upload your important documents to keep them safe in our secure vault.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

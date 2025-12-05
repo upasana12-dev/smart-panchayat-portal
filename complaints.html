@@ -1,0 +1,36 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <section class="mygov-card">
+    <header class="mygov-card-header" style="display:flex;justify-content:space-between;align-items:center;">
+      <h2>Manage Complaints</h2>
+      <form method="get" class="filter-form" style="margin:0;">
+        <input type="text" name="q" placeholder="Search..." value="{{ request.args.get('q','') }}">
+        <select name="status">
+          <option value="">All Status</option>
+          <option value="Pending" {% if request.args.get('status')=='Pending' %}selected{% endif %}>Pending</option>
+          <option value="In Progress" {% if request.args.get('status')=='In Progress' %}selected{% endif %}>In Progress</option>
+          <option value="Resolved" {% if request.args.get('status')=='Resolved' %}selected{% endif %}>Resolved</option>
+        </select>
+        <button type="submit" class="btn-primary">Filter</button>
+      </form>
+    </header>
+
+    <div class="mygov-card-body">
+      {% if complaints %}
+        <ul class="list-clean">
+          {% for c in complaints %}
+            <li class="list-item">
+              <div class="item-header">
+                <strong><a href="{{ url_for('admin.complaint_detail', complaint_id=c.id) }}">#{{ c.id }} {{ c.title or '(no title)' }}</a></strong>
+                <span class="badge {% if c.status=='Pending' %}badge-pending{% elif c.status=='In Progress' %}badge-in-progress{% else %}badge-resolved{% endif %}">{{ c.status }}</span>
+              </div>
+              <div class="item-meta">{{ c.created_at.strftime('%Y-%m-%d %H:%M') }} — Category: {{ c.category or 'N/A' }} — Privacy: {{ c.privacy }}</div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">No complaints found</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

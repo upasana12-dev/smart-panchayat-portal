@@ -1,0 +1,57 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <section class="mygov-card">
+    <header class="mygov-card-header">
+      <h2>Submit Complaint</h2>
+      <p class="text-muted">Provide details and attach media if available. Choose privacy level as needed.</p>
+    </header>
+
+    <div class="mygov-card-body">
+      <form method="post" enctype="multipart/form-data" class="form-modern">
+        <div class="form-group">
+          <label for="title">Complaint Title</label>
+          <input type="text" id="title" name="title" placeholder="Brief title of your complaint" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" placeholder="Provide detailed information about your complaint..." required></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="">Select Category</option>
+              <option value="Water">Water Supply</option>
+              <option value="Roads">Roads & Infrastructure</option>
+              <option value="Health">Health & Sanitation</option>
+              <option value="Education">Education</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="privacy">Privacy Level</label>
+            <select id="privacy" name="privacy">
+              <option value="public">Public</option>
+              <option value="private">Private (Visible to Admin only)</option>
+              <option value="anonymous">Anonymous (No identification)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="media">Attach Media (Photo/Audio/Video)</label>
+          <input type="file" id="media" name="media" accept="image/*,audio/*,video/*">
+          <small class="text-muted">Max 50MB. Supported: jpg, png, mp4, mp3, wav</small>
+        </div>
+
+        <div style="display: flex; gap: 12px;">
+          <button type="submit" class="btn-primary">Submit Complaint</button>
+          <a href="{{ url_for('main.index') }}" class="btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock %}

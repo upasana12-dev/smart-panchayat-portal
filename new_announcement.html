@@ -1,0 +1,56 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+<div class="gov-content">
+  <h2 style="margin-bottom: 24px; color: var(--gov-navy);">Post New Announcement</h2>
+  
+  <form method="post" class="mygov-card" style="padding: 32px;">
+    <div class="form-group" style="margin-bottom: 20px;">
+      <label for="title" style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--gov-navy);">
+        Announcement Title *
+      </label>
+      <input 
+        type="text" 
+        id="title"
+        name="title" 
+        class="form-control"
+        required
+        placeholder="e.g., Water Supply Maintenance Schedule"
+        style="width: 100%; padding: 10px 12px; border: 1px solid var(--gov-grey-border); border-radius: 4px; font-size: 14px;"
+      >
+    </div>
+
+    <div class="form-group" style="margin-bottom: 20px;">
+      <label for="content" style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--gov-navy);">
+        Announcement Content *
+      </label>
+      <textarea 
+        id="content"
+        name="content" 
+        class="form-control"
+        required
+        rows="8"
+        placeholder="Enter the full announcement text for citizens..."
+        style="width: 100%; padding: 12px; border: 1px solid var(--gov-grey-border); border-radius: 4px; font-size: 14px; font-family: inherit;"
+      ></textarea>
+      <small style="color: var(--gov-text-muted); display: block; margin-top: 4px;">
+        This will be visible to all citizens in the announcements section.
+      </small>
+    </div>
+
+    <div style="display: flex; gap: 12px;">
+      <button 
+        type="submit" 
+        style="background: var(--gov-saffron); color: white; padding: 12px 28px; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 14px;"
+      >
+        📢 Publish Announcement
+      </button>
+      <a 
+        href="{{ url_for('admin.manage_announcements') }}" 
+        style="background: var(--gov-grey-light); color: var(--gov-navy); padding: 12px 28px; border: 1px solid var(--gov-grey-border); border-radius: 4px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; font-size: 14px;"
+      >
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

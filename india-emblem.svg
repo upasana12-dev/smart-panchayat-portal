@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Ashoka Emblem - Simplified representation -->
+  <defs>
+    <style>
+      .emblem-navy { fill: #0f3554; }
+      .emblem-saffron { fill: #f39c12; }
+      .emblem-white { fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- Outer circle (navy) -->
+  <circle cx="50" cy="50" r="48" class="emblem-navy"/>
+
+  <!-- Inner circle (saffron) -->
+  <circle cx="50" cy="50" r="44" class="emblem-saffron"/>
+
+  <!-- Center circle (navy) -->
+  <circle cx="50" cy="50" r="40" class="emblem-navy"/>
+
+  <!-- Dharma Chakra (wheels) - 8-spoke design -->
+  <g class="emblem-white" stroke="#0f3554" stroke-width="1" fill="none">
+    <circle cx="50" cy="50" r="32" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="50" cy="50" r="30" stroke="#ffffff" stroke-width="1"/>
+    
+    <!-- 8 spokes -->
+    <line x1="50" y1="20" x2="50" y2="35" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="50" y1="65" x2="50" y2="80" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="20" y1="50" x2="35" y2="50" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="65" y1="50" x2="80" y2="50" stroke="#ffffff" stroke-width="1.5"/>
+    
+    <line x1="29.3" y1="29.3" x2="39.5" y2="39.5" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="60.5" y1="60.5" x2="70.7" y2="70.7" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="70.7" y1="29.3" x2="60.5" y2="39.5" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="39.5" y1="60.5" x2="29.3" y2="70.7" stroke="#ffffff" stroke-width="1.5"/>
+  </g>
+
+  <!-- Center dot -->
+  <circle cx="50" cy="50" r="3" class="emblem-white"/>
+</svg>

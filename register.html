@@ -1,0 +1,42 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <div style="max-width: 520px; margin: 60px auto;">
+    <section class="mygov-card">
+      <header class="mygov-card-header" style="text-align:center;">
+        <h2>Register for Smart Panchayat</h2>
+      </header>
+
+      <div class="mygov-card-body">
+        <form method="post" class="form-modern">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input id="username" name="username" placeholder="Choose a unique username" required autofocus>
+          </div>
+
+          <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <input id="full_name" name="full_name" placeholder="Your full name">
+          </div>
+
+          <div class="form-group">
+            <label for="village">Village/Ward</label>
+            <input id="village" name="village" placeholder="Your village or ward name">
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Enter a strong password" required>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%">Create Account</button>
+        </form>
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #e1e8ed;">
+
+        <p style="text-align: center; color: var(--text-muted);">
+          Already have an account? <a href="{{ url_for('auth.login') }}" class="btn-link">Login here</a>
+        </p>
+      </div>
+    </section>
+  </div>
+{% endblock %}

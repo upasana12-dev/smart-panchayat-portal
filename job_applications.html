@@ -1,0 +1,49 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <section class="mygov-card">
+    <header class="mygov-card-header" style="display:flex;justify-content:space-between;align-items:center;">
+      <h2>Applications for: {{ job.title }}</h2>
+      <a href="{{ url_for('admin.manage_jobs') }}" class="btn-link">Back to Jobs</a>
+    </header>
+
+    <div class="mygov-card-body">
+      {% if applications %}
+        <ul class="list-clean">
+          {% for a in applications %}
+            <li class="list-item">
+              <div class="item-header">
+                <strong>Applicant ID: {{ a.user_id }}</strong>
+                <span class="badge {% if a.status=='Applied' %}badge-pending{% elif a.status=='Shortlisted' or a.status=='Interview' %}badge-in-progress{% elif a.status=='Selected' %}badge-resolved{% else %}badge-pending{% endif %}">{{ a.status }}</span>
+              </div>
+              <div class="item-meta">Applied: {{ a.applied_at.strftime('%Y-%m-%d %H:%M') }}</div>
+
+              <div style="margin-top: 12px; display: flex; gap: 12px; align-items: center;">
+                {% if a.resume_filename %}
+                  <a href="{{ url_for('main.uploads', filename=a.resume_filename) }}" class="btn-link">View Resume</a>
+                {% else %}
+                  <span class="text-muted">No resume</span>
+                {% endif %}
+
+                <form method="post" style="display: inline; flex: 1; max-width: 320px;">
+                  <input type="hidden" name="application_id" value="{{ a.id }}">
+                  <div style="display: flex; gap: 8px;">
+                    <select name="status" style="flex: 1; margin-top: 0;">
+                      <option value="Applied" {% if a.status=='Applied' %}selected{% endif %}>Applied</option>
+                      <option value="Shortlisted" {% if a.status=='Shortlisted' %}selected{% endif %}>Shortlisted</option>
+                      <option value="Interview" {% if a.status=='Interview' %}selected{% endif %}>Interview</option>
+                      <option value="Selected" {% if a.status=='Selected' %}selected{% endif %}>Selected</option>
+                      <option value="Rejected" {% if a.status=='Rejected' %}selected{% endif %}>Rejected</option>
+                    </select>
+                    <button type="submit" class="btn-primary" style="flex-shrink: 0; margin-top: 0;">Update</button>
+                  </div>
+                </form>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">No applications yet</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

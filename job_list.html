@@ -1,0 +1,27 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <div class="mygov-card">
+    <header class="mygov-card-header">
+      <h2>Rozgar (Job Opportunities)</h2>
+    </header>
+
+    <div class="mygov-card-body">
+      {% if jobs %}
+        <ul class="list-clean">
+          {% for j in jobs %}
+            <li class="list-item">
+              <div class="item-header">
+                <strong><a href="{{ url_for('main.job_detail', job_id=j.id) }}">{{ j.title }}</a></strong>
+                <span class="item-meta">Posted: {{ j.posted_at.strftime('%Y-%m-%d') }}</span>
+              </div>
+              <p>{{ j.description[:140] }}{% if j.description|length > 140 %}...{% endif %}</p>
+              <a href="{{ url_for('main.job_detail', job_id=j.id) }}" class="btn-link">View Details & Apply</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">No job opportunities available at this time</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

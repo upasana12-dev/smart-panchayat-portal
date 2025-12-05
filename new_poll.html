@@ -1,0 +1,15 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <h2>Create Poll</h2>
+  <form method="post" class="form-modern">
+    <div class="form-group">
+      <label for="question">Poll Question</label>
+      <input type="text" id="question" name="question" placeholder="Enter poll question" required>
+    </div>
+    <div class="form-group">
+      <label for="options">Options (one per line)</label>
+      <textarea id="options" name="options" placeholder="Option 1&#10;Option 2&#10;Option 3" rows="6" required></textarea>
+    </div>
+    <button type="submit" class="btn-primary">Create Poll</button>
+  </form>
+{% endblock %}

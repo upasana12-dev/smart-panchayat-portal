@@ -1,0 +1,16 @@
+{% extends 'gov_base.html' %}
+{% block content %}
+  <h2>Polls</h2>
+  <p><a href="{{ url_for('admin.new_poll') }}" class="btn-primary">Create Poll</a></p>
+  <ul class="list-clean">
+    {% for p in polls %}
+      <li class="list-item">
+        <strong>{{ p.question }}</strong>
+        — <a href="{{ url_for('admin.poll_results', poll_id=p.id) }}" class="link">View Results</a>
+        — {{ p.created_at.strftime('%Y-%m-%d') }}
+      </li>
+    {% else %}
+      <li class="list-item">No polls yet</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
